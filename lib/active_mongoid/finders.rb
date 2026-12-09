@@ -15,7 +15,8 @@ module ActiveMongoid
         end
       end
 
-      def where(opts = :chain, *rest)
+      def where(*args)
+        opts = args.first
         if opts && opts.respond_to?(:select)
           bson_opts = opts.select do |k,v|
             ActiveMongoid::BSON::ObjectId.legal?(v)
@@ -34,7 +35,7 @@ module ActiveMongoid
 
           opts.merge!(bson_opts)
         end
-        FinderProxy.new(super(opts, *rest))
+        FinderProxy.new(super(*args))
       end
 
       def scoped(options = nil)

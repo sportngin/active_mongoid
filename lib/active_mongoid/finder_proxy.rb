@@ -24,7 +24,8 @@ module ActiveMongoid
       end
     end
 
-    def where(opts = :chain, *rest)
+    def where(*args)
+      opts = args.first
       if opts && opts.is_a?(Hash)
         bson_opts = opts.select do |k,v|
           ActiveMongoid::BSON::ObjectId.legal?(v)
@@ -43,7 +44,7 @@ module ActiveMongoid
 
         opts.merge!(bson_opts)
       end
-      FinderProxy.new(__target.send(:where, opts, *rest))
+      FinderProxy.new(__target.send(:where, *args))
     end
 
     def method_missing(name, *args, &block)
