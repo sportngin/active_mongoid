@@ -141,9 +141,9 @@ module ActiveMongoid
           entries.uniq
         end
 
-        def where(opts = :chain, *rest)
+        def where(*args)
           if unloaded.is_a?(::Mongoid::Criteria) || unloaded.is_a?(::ActiveRecord::Relation)
-            unloaded.where(opts, *rest)
+            unloaded.where(*args)
           else
             raise NoMethodError
           end
